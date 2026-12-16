@@ -1,0 +1,6 @@
+# The video encoder has no IOMMU, so screen recording captures into
+# physically contiguous buffers. They come from a CMA pool of their own
+# (the device tree's "recording" region), so recording can't starve the
+# display or camera. Only the user at the seat may allocate from it; this
+# must sort before 73-seat-late.rules, which applies uaccess.
+SUBSYSTEM=="dma_heap", KERNEL=="recording", TAG+="uaccess"
